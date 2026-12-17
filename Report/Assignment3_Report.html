@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Assignment 3 Report - Muhammad Sameer Tariq - F24-0916</title>
+<style>
+@page { size: A4; margin: 16mm 14mm 17mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10.2pt; line-height: 1.42; color: #111; margin: 0; }
+h1, h2, h3, h4 { color: #12355b; margin: 0 0 6px 0; }
+h2 { font-size: 15pt; border-bottom: 2px solid #12355b; padding-bottom: 3px; margin-top: 6px; margin-bottom: 8px; }
+h3 { font-size: 12.4pt; margin-top: 15px; margin-bottom: 4px; }
+h4 { font-size: 10.8pt; margin-top: 11px; margin-bottom: 3px; }
+p { margin: 5px 0; text-align: justify; }
+ul, ol { margin: 4px 0 7px 0; padding-left: 20px; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; width: 100%; margin: 7px 0 10px 0; font-size: 9pt; }
+th, td { border: 1px solid #8a9bb0; padding: 3px 5px; text-align: left; vertical-align: top; }
+th { background: #e8eef5; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+pre.console { font-family: "DejaVu Sans Mono", monospace; font-size: 7.2pt; line-height: 1.22; background: #f7f9fb;
+  border: 1px solid #b9c4d0; border-left: 4px solid #12355b; padding: 6px 8px; white-space: pre;
+  margin: 4px 0 10px 0; page-break-inside: auto; }
+.out-title { font-size: 8.2pt; font-weight: bold; color: #12355b; margin-top: 8px; }
+.page-break { page-break-before: always; }
+.cover { text-align: center; padding-top: 18mm; page-break-after: always; height: 262mm; position: relative; }
+.cover .uni { font-size: 21pt; font-weight: bold; letter-spacing: 1px; color: #12355b; }
+.cover .dept { font-size: 12.5pt; margin-top: 4px; letter-spacing: .5px; }
+.cover .rule { width: 70%; margin: 14px auto; border-top: 3px solid #12355b; }
+.cover .course { font-size: 16pt; font-weight: bold; margin-top: 20mm; letter-spacing: 1px; }
+.cover .assign { font-size: 27pt; font-weight: bold; color: #12355b; margin-top: 8mm; letter-spacing: 2px; }
+.cover .subtitle { font-size: 14pt; margin-top: 5mm; font-weight: bold; }
+.cover .system { font-size: 15pt; margin-top: 6mm; color: #b45309; font-weight: bold; }
+.cover .details { width: 130mm; margin: 22mm auto 0 auto; font-size: 12pt; text-align: left; }
+.cover .details table { border: none; font-size: 12pt; }
+.cover .details td { border: none; padding: 3px 6px; }
+.cover .details td.k { font-weight: bold; width: 52mm; color: #12355b; }
+.cover .footer-note { position: absolute; bottom: 6mm; width: 100%; font-size: 9.5pt; color: #444; }
+.shot { border: 2px dashed #b45309; background: #fff8ec; padding: 10px 12px; margin: 10px 0 14px 0; page-break-inside: avoid; }
+.shot-head { font-weight: bold; color: #8a3f02; margin-bottom: 6px; font-size: 10.5pt; }
+.shot-box { border: 1px solid #d6a25e; background: #fffdf7; min-height: 200px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; color: #7c4a03; font-weight: bold; padding: 12px; }
+.shot-box span { font-weight: normal; font-size: 8.6pt; margin-top: 8px; display: block; max-width: 120mm; }
+.shot-meta { margin: 7px 0 0 0; font-size: 8.7pt; }
+.shot-meta th { width: 24mm; background: #fbe9d0; border-color: #d6a25e; }
+.shot-meta td { border-color: #d6a25e; background: #fffdf7; }
+.hand-box { border: 2px dashed #b45309; background: #fff8ec; min-height: 195mm; padding: 10mm; color: #7c4a03;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.hand-box .big { font-size: 15pt; font-weight: bold; }
+.hand-box ul { text-align: left; max-width: 150mm; color: #5a3602; font-size: 10pt; margin-top: 8mm; }
+.note { background: #eef4fa; border-left: 4px solid #12355b; padding: 6px 10px; margin: 8px 0; font-size: 9.6pt; }
+.formula { font-family: "DejaVu Sans Mono", monospace; background: #f1f4f8; padding: 6px 9px; border: 1px solid #c3cedb; font-size: 9.2pt; margin: 6px 0; }
+.small { font-size: 8.8pt; color: #444; }
+.center { text-align: center; }
+.toc li { margin: 3px 0; font-size: 10.5pt; }
+.sig { margin-top: 18mm; text-align: right; font-size: 10pt; }
+</style></head>
+<body>
+
+<!-- ============================ COVER PAGE ============================ -->
+<div class="cover">
+  <div class="uni">UNIVERSITY OF HARIPUR</div>
+  <div class="dept">Department of Information Technology</div>
+  <div class="rule"></div>
+  <div class="course">DATA STRUCTURES AND ALGORITHMS</div>
+  <div class="assign">ASSIGNMENT 3</div>
+  <div class="subtitle">Implementation of Data Structures in Real-World Systems</div>
+  <div class="system">Ride-Hailing Dispatch System</div>
+  <div class="details">
+    <table>
+      <tr><td class="k">Student Name</td><td>: Muhammad Sameer Tariq</td></tr>
+      <tr><td class="k">Roll Number</td><td>: F24-0916</td></tr>
+      <tr><td class="k">Section</td><td>: BSCS 5th C</td></tr>
+      <tr><td class="k">Submission Date</td><td>: 18 December 2026</td></tr>
+    </table>
+  </div>
+  <div class="footer-note">Printed Report + Individual GitHub Repository<br>
+  Repository: https://github.com/Muhammad-Sameer-Tariq/DSA-Assignment-3-F24-0916</div>
+</div>
+
+<!-- ============================ TOC ============================ -->
+<h2>Contents</h2>
+<ol class="toc">
+  <li>Personalized Parameters</li>
+  <li>Project Introduction</li>
+  <li>Implementation and Practical Evidence
+    <ul>
+      <li>Part 1 &ndash; Queue Using a Singly Linked List</li>
+      <li>Part 2 &ndash; Priority Queue Using a Sorted Singly Linked List</li>
+      <li>Part 3 &ndash; Deque Using a Doubly Linked List</li>
+      <li>Part 4 &ndash; Searching in Unsorted and Sorted Arrays</li>
+      <li>Part 5 &ndash; Hand-Drawn Data Structure Diagram</li>
+      <li>Reflection</li>
+    </ul>
+  </li>
+  <li>GitHub Repository Link and Submission Checklist</li>
+</ol>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ 1. PARAMETERS ============================ -->
+<div class="page-break"></div>
+<h2>1. Personalized Parameters</h2>
+<p>All parameters of this assignment are generated from the last two digits of my university roll
+number <b>F24-0916</b>, i.e. <b>RR = 16</b>. Therefore the tens digit is <b>T = 1</b> and the units digit
+is <b>U = 6</b>.</p>
+
+<table>
+<tr><th>Symbol / Parameter</th><th>Value</th><th>Calculation</th></tr>
+<tr><td>RR (last two digits of roll number)</td><td>16</td><td>Last two digits of F24-0916</td></tr>
+<tr><td>T (tens digit)</td><td>1</td><td>Tens digit of 16</td></tr>
+<tr><td>U (units digit)</td><td>6</td><td>Units digit of 16</td></tr>
+<tr><td>Assigned system</td><td><b>Ride-Hailing Dispatch System</b></td><td>Units digit U = 6 &rarr; Ride-Hailing Dispatch System (Section 2.1)</td></tr>
+<tr><td>Number of records, N</td><td><b>9</b></td><td>N = 8 + (RR mod 5) = 8 + (16 mod 5) = 8 + 1 = 9</td></tr>
+<tr><td>Record IDs</td><td>1601 &hellip; 1609</td><td>Two-digit RR (16) joined with two-digit sequence number k (01&ndash;09)</td></tr>
+<tr><td>Priority formula</td><td>((k &times; 8 + 1) mod 3) + 1</td><td>((k &times; (U + 2) + T) mod 3) + 1 with U = 6, T = 1</td></tr>
+<tr><td>VIP Record ID</td><td><b>1699</b> (Priority 1)</td><td>RR joined with 99 &rarr; 16 + 99 = 1699</td></tr>
+<tr><td>Existing SearchID</td><td><b>1608</b></td><td>RR followed by ((RR mod N) + 1) = 16 + ((16 mod 9) + 1) = 16 + (7 + 1) = 16 + 08 = 1608</td></tr>
+<tr><td>MissingID</td><td><b>1600</b></td><td>RR followed by 00 = 1600</td></tr>
+</table>
+
+<h3>Priority calculation for every generated record</h3>
+<p>Priority 1 = Highest priority, Priority 2 = Medium priority, Priority 3 = Normal priority.</p>
+<table>
+<tr><th>Record k</th><th>Record ID</th><th>Passenger Name</th><th>Route (Pickup &rarr; Drop-off)</th><th>Ride Type</th>
+<th>Priority calculation: k &times; (U+2) + T</th><th>mod 3</th><th>Priority</th></tr>
+<tr><td>1</td><td>1601</td><td>Muhammad Sameer Tariq</td><td>Bus Stand &rarr; Gomal University</td><td>Car</td><td>1 &times; 8 + 1 = 9</td><td>9 mod 3 = 0</td><td><b>P1</b></td></tr>
+<tr><td>2</td><td>1602</td><td>Ayesha Khan</td><td>Kachehry Bazaar &rarr; DHQ Teaching Hospital</td><td>Rickshaw</td><td>2 &times; 8 + 1 = 17</td><td>17 mod 3 = 2</td><td><b>P3</b></td></tr>
+<tr><td>3</td><td>1603</td><td>Bilal Ahmad</td><td>Circuit House &rarr; Railway Station</td><td>Car</td><td>3 &times; 8 + 1 = 25</td><td>25 mod 3 = 1</td><td><b>P2</b></td></tr>
+<tr><td>4</td><td>1604</td><td>Hira Bibi</td><td>Gomal University &rarr; Kachehry Bazaar</td><td>Bike</td><td>4 &times; 8 + 1 = 33</td><td>33 mod 3 = 0</td><td><b>P1</b></td></tr>
+<tr><td>5</td><td>1605</td><td>Usman Shah</td><td>DHQ Teaching Hospital &rarr; Cricket Stadium</td><td>Rickshaw</td><td>5 &times; 8 + 1 = 41</td><td>41 mod 3 = 2</td><td><b>P3</b></td></tr>
+<tr><td>6</td><td>1606</td><td>Zainab Gul</td><td>Railway Station &rarr; Circuit House</td><td>Car</td><td>6 &times; 8 + 1 = 49</td><td>49 mod 3 = 1</td><td><b>P2</b></td></tr>
+<tr><td>7</td><td>1607</td><td>Hamza Ali</td><td>Cricket Stadium &rarr; Bus Stand</td><td>Bike</td><td>7 &times; 8 + 1 = 57</td><td>57 mod 3 = 0</td><td><b>P1</b></td></tr>
+<tr><td>8</td><td>1608</td><td>Sana Iqbal</td><td>Kachehry Bazaar &rarr; Gomal University</td><td>Car</td><td>8 &times; 8 + 1 = 65</td><td>65 mod 3 = 2</td><td><b>P3</b></td></tr>
+<tr><td>9</td><td>1609</td><td>Fahad Raza</td><td>Bus Stand &rarr; DHQ Teaching Hospital</td><td>Rickshaw</td><td>9 &times; 8 + 1 = 73</td><td>73 mod 3 = 1</td><td><b>P2</b></td></tr>
+</table>
+
+<div class="note"><b>Required formats:</b> Record 1 contains my own full name (<i>Muhammad Sameer Tariq</i>).
+The VIP record (1699) is a separate record with priority 1 that is used only in Part 3 (Deque). The remaining
+records contain realistic but fictional passenger names and realistic Dera Ismail Khan routes.</div>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ 2. INTRODUCTION ============================ -->
+<div class="page-break"></div>
+<h2>2. Project Introduction</h2>
+<p>A ride-hailing service receives booking requests continuously. Requests must first be handled in the
+order in which they arrive, but VIP or urgent bookings may need to be served before normal bookings, and
+the most recent booking may sometimes have to be cancelled from the back of the list. The service also
+needs to look up a booking quickly by its Record ID. This assignment simulates these operations for a
+<b>Ride-Hailing Dispatch System</b> for the city of Dera Ismail Khan, using personalized data generated
+from my roll number (RR = 16, N = 9 records, IDs 1601&ndash;1609).</p>
+
+<p>The application is a menu-driven C++ program. It implements every required data structure from
+scratch &mdash; a singly linked queue, a sorted singly linked priority queue, a doubly linked deque, and
+linear/binary search over a manually sorted array. No STL container or built-in algorithm is used.
+Each ride request stores a Record ID, passenger name, pickup and drop-off location, ride type and a
+priority level (1 = Highest, 2 = Medium, 3 = Normal).</p>
+
+<h3>How the menu-driven program works</h3>
+<ul>
+  <li>When the program starts it displays the mandatory banner containing my name, roll number,
+      <b>ASSIGNMENT 3</b> and the system date/time read automatically from the computer clock (<code>ctime</code>).</li>
+  <li>The main menu lets the user run any part separately (options 1&ndash;5), run the complete
+      demonstration of all parts (option 6), display the personalized parameters and generated records
+      (option 7), or exit (option 0).</li>
+  <li>All operations and their results are printed clearly on the console so they can be verified in the
+      screenshots.</li>
+</ul>
+
+<h3>Generated data set</h3>
+<table>
+<tr><th>ID</th><th>Passenger</th><th>Route (Pickup &rarr; Drop-off)</th><th>Ride Type</th><th>Priority</th></tr>
+<tr><td>1601</td><td>Muhammad Sameer Tariq</td><td>Bus Stand &rarr; Gomal University</td><td>Car</td><td>1 (Highest)</td></tr>
+<tr><td>1602</td><td>Ayesha Khan</td><td>Kachehry Bazaar &rarr; DHQ Teaching Hospital</td><td>Rickshaw</td><td>3 (Normal)</td></tr>
+<tr><td>1603</td><td>Bilal Ahmad</td><td>Circuit House &rarr; Railway Station</td><td>Car</td><td>2 (Medium)</td></tr>
+<tr><td>1604</td><td>Hira Bibi</td><td>Gomal University &rarr; Kachehry Bazaar</td><td>Bike</td><td>1 (Highest)</td></tr>
+<tr><td>1605</td><td>Usman Shah</td><td>DHQ Teaching Hospital &rarr; Cricket Stadium</td><td>Rickshaw</td><td>3 (Normal)</td></tr>
+<tr><td>1606</td><td>Zainab Gul</td><td>Railway Station &rarr; Circuit House</td><td>Car</td><td>2 (Medium)</td></tr>
+<tr><td>1607</td><td>Hamza Ali</td><td>Cricket Stadium &rarr; Bus Stand</td><td>Bike</td><td>1 (Highest)</td></tr>
+<tr><td>1608</td><td>Sana Iqbal</td><td>Kachehry Bazaar &rarr; Gomal University</td><td>Car</td><td>3 (Normal)</td></tr>
+<tr><td>1609</td><td>Fahad Raza</td><td>Bus Stand &rarr; DHQ Teaching Hospital</td><td>Rickshaw</td><td>2 (Medium)</td></tr>
+<tr><td>1699</td><td>VIP Passenger (Protocol)</td><td>Circuit House &rarr; Gomal University</td><td>VIP Protocol</td><td>1 (Highest)</td></tr>
+</table>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ 3. PART 1 ============================ -->
+<div class="page-break"></div>
+<h2>3. Implementation and Practical Evidence</h2>
+
+<h3>Part 1 &ndash; Queue Using a Singly Linked List</h3>
+<p><b>Description.</b> The queue is implemented as a singly linked list with two pointers: <code>frontPtr</code>
+points to the first node and <code>rearPtr</code> points to the last node. <code>enqueue()</code> attaches a
+new node after the rear, <code>dequeue()</code> removes the node at the front, <code>front()</code> and
+<code>rear()</code> return the front/rear records, <code>isEmpty()</code> checks whether the queue is empty
+and <code>display()</code> walks from front to rear. Because insertion happens only at the rear and deletion
+only at the front, the queue follows the FIFO (First In, First Out) principle.</p>
+
+<table>
+<tr><th>Operation</th><th>Implementation</th><th>Time Complexity</th></tr>
+<tr><td>enqueue()</td><td>Link new node after rearPtr; update rearPtr</td><td>O(1)</td></tr>
+<tr><td>dequeue()</td><td>Remove frontPtr node; advance frontPtr</td><td>O(1)</td></tr>
+<tr><td>front() / rear()</td><td>Return frontPtr-&gt;data / rearPtr-&gt;data</td><td>O(1)</td></tr>
+<tr><td>isEmpty()</td><td>Check frontPtr == NULL</td><td>O(1)</td></tr>
+<tr><td>display()</td><td>Traverse from front to rear</td><td>O(n)</td></tr>
+</table>
+
+<p><b>Input.</b> All N = 9 generated records (1601&ndash;1609) were inserted in their original order. Three
+records were then dequeued one at a time and the front, rear and size were displayed after each dequeue.
+Finally the remaining queue was emptied and a dequeue was attempted on the empty queue.</p>
+
+<h4>Summary of dequeue operations</h4>
+<table>
+<tr><th>Stage</th><th>Record removed</th><th>Front after operation</th><th>Rear after operation</th><th>Size</th></tr>
+<tr><td>After inserting all records</td><td>&mdash;</td><td>1601 (Muhammad Sameer Tariq)</td><td>1609 (Fahad Raza)</td><td>9</td></tr>
+<tr><td>Dequeue #1</td><td>1601 (Muhammad Sameer Tariq)</td><td>1602 (Ayesha Khan)</td><td>1609 (Fahad Raza)</td><td>8</td></tr>
+<tr><td>Dequeue #2</td><td>1602 (Ayesha Khan)</td><td>1603 (Bilal Ahmad)</td><td>1609 (Fahad Raza)</td><td>7</td></tr>
+<tr><td>Dequeue #3</td><td>1603 (Bilal Ahmad)</td><td>1604 (Hira Bibi)</td><td>1609 (Fahad Raza)</td><td>6</td></tr>
+<tr><td>Remaining records emptied</td><td>1604, 1605, 1606, 1607, 1608, 1609</td><td colspan="2">Queue becomes empty (isEmpty() = true)</td><td>0</td></tr>
+<tr><td>Dequeue on empty queue</td><td>&mdash;</td><td colspan="2">Dequeue FAILED: Queue Underflow &ndash; the queue is empty</td><td>0</td></tr>
+</table>
+
+<div class="out-title">Console output: enqueue all records and display the complete queue</div><pre class="console">[1] Enqueue all 9 generated records in original order:
+  Enqueued 1601 (Muhammad Sameer Tariq, Priority 1)
+  Enqueued 1602 (Ayesha Khan, Priority 3)
+  Enqueued 1603 (Bilal Ahmad, Priority 2)
+  Enqueued 1604 (Hira Bibi, Priority 1)
+  Enqueued 1605 (Usman Shah, Priority 3)
+  Enqueued 1606 (Zainab Gul, Priority 2)
+  Enqueued 1607 (Hamza Ali, Priority 1)
+  Enqueued 1608 (Sana Iqbal, Priority 3)
+  Enqueued 1609 (Fahad Raza, Priority 2)
+
+[2] Complete Queue after inserting all records:
+ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+1605  Usman Shah                  DHQ Teaching Hospital -&gt; Cricket Stadium  Rickshaw     P3
+1606  Zainab Gul                  Railway Station -&gt; Circuit House          Car          P2
+1607  Hamza Ali                   Cricket Stadium -&gt; Bus Stand              Bike         P1
+1608  Sana Iqbal                  Kachehry Bazaar -&gt; Gomal University       Car          P3
+1609  Fahad Raza                  Bus Stand -&gt; DHQ Teaching Hospital        Rickshaw     P2
+---------------------------------------------------------------------------------------------
+Front -&gt; Rear | Size = 9</pre>
+<div class="out-title">Console output: first dequeue (front, rear and size after removal)</div><pre class="console">[3.1] Dequeue #1 : Removed 1601 (Muhammad Sameer Tariq)
+  After Dequeue #1:
+    Front    : 1602 (Ayesha Khan)
+    Rear     : 1609 (Fahad Raza)
+    Size     : 8</pre>
+<div class="out-title">Console output: emptying the queue and attempting dequeue on the empty queue</div><pre class="console">[4] Emptying the remaining queue:
+  Dequeued 1604 (Hira Bibi) | Remaining size = 5
+  Dequeued 1605 (Usman Shah) | Remaining size = 4
+  Dequeued 1606 (Zainab Gul) | Remaining size = 3
+  Dequeued 1607 (Hamza Ali) | Remaining size = 2
+  Dequeued 1608 (Sana Iqbal) | Remaining size = 1
+  Dequeued 1609 (Fahad Raza) | Remaining size = 0
+  Queue is now EMPTY (isEmpty() = true)
+
+[5] Attempting dequeue on the EMPTY queue:
+  Dequeue FAILED: Queue Underflow - the queue is empty.
+  front() on empty queue: Queue is empty
+  Displaying empty queue:</pre>
+
+<div class="shot">
+<div class="shot-head">Screenshot 3.1 &mdash; Part 1: Queue insertion and complete queue display</div>
+<div class="shot-box">PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br><span>Entire screen &bull; C++ source + filename visible in editor &bull; terminal showing this run &bull; banner with name, roll number, ASSIGNMENT 3, date/time &bull; taskbar and clock visible</span></div>
+<table class="shot-meta">
+<tr><th>Operation</th><td>Run Assignment3.cpp, choose option 1 (Queue using Singly Linked List) or option 6, and show the queue after enqueuing all N = 9 records.</td></tr>
+<tr><th>Input</th><td>All 9 generated records 1601-1609 enqueued in original arrival order (1601 first, 1609 last).</td></tr>
+<tr><th>Output</th><td>The complete queue is displayed from front to rear: front = 1601, rear = 1609, size = 9, preserving arrival order (FIFO).</td></tr>
+<tr><th>Explanation</th><td>Because enqueue attaches every new node at the rear and the first inserted record 1601 stays at the front, the displayed order is exactly the insertion order. This confirms that the linked-list queue follows FIFO and that frontPtr/rearPtr are maintained correctly.</td></tr>
+</table></div>
+
+
+
+<div class="shot">
+  <div class="shot-head">Screenshot 3.2 &mdash; Part 1 – Dequeue operations and empty-queue (underflow) demonstration</div>
+  <div class="shot-box">
+    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
+    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
+    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
+  </div>
+  
+  <table class="shot-meta">
+    <tr><th>Operation</th><td>Show the three dequeue operations, the front/rear/size after each dequeue, and the dequeue attempt on an empty queue.</td></tr>
+    <tr><th>Input</th><td>Three successive dequeue() operations (removing 1601, 1602, 1603); afterwards the remaining records are dequeued until the queue is empty.</td></tr>
+    <tr><th>Output</th><td>After Dequeue #1: front 1602, rear 1609, size 8. After Dequeue #2: front 1603, rear 1609, size 7. After Dequeue #3: front 1604, rear 1609, size 6. On the empty queue: &#x27;Dequeue FAILED: Queue Underflow&#x27;.</td></tr>
+    <tr><th>Explanation</th><td>Each dequeue removes the current front node and moves frontPtr forward while rear stays 1609, so the size decreases by one each time. When the last node is removed both pointers become NULL and isEmpty() returns true. The guarded dequeue detects the empty queue and prints an underflow message instead of crashing.</td></tr>
+  </table>
+</div>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ PART 2 ============================ -->
+<div class="page-break"></div>
+<h3>Part 2 &ndash; Priority Queue Using a Sorted Singly Linked List</h3>
+<p><b>Description.</b> The priority queue is implemented as a sorted singly linked list whose head pointer
+points to the record that will be served next. <code>insert()</code> keeps the list in ascending order of
+priority number (1 before 2 before 3) and the smallest priority number is always at the head.
+<code>serve()</code> removes and returns the head record.</p>
+
+<p><b>How equal priorities are handled.</b> While inserting a new record, the list is scanned only while the
+<b>next</b> node has priority <code>&lt;=</code> the new record's priority. The new record is therefore placed
+<b>after</b> all existing records with the same priority, so among equal-priority records the one that
+arrived earlier stays closer to the head and is served first (stable FIFO order within each priority level).
+For example, record 1604 (Priority 1) is inserted after record 1601 (Priority 1), and record 1609
+(Priority 2) is inserted after 1603 and 1606 (Priority 2).</p>
+
+<table>
+<tr><th>Operation</th><th>Implementation</th><th>Time Complexity</th></tr>
+<tr><td>insert()</td><td>Find first node with priority &gt; new priority (traverse while next-&gt;priority &lt;= new priority), insert before it</td><td>O(n) worst case</td></tr>
+<tr><td>serve()</td><td>Remove and return head node</td><td>O(1)</td></tr>
+<tr><td>display()</td><td>Traverse head to tail</td><td>O(n)</td></tr>
+</table>
+
+<p><b>Input.</b> All N = 9 records inserted individually in arrival order 1601&ndash;1609; the priority queue was
+displayed after every insertion; then all records were removed and served one by one.</p>
+
+<h4>Final priority queue after inserting all 9 records</h4>
+<table>
+<tr><th>Position (head &rarr; tail)</th><th>Record ID</th><th>Passenger</th><th>Priority</th></tr>
+<tr><td>1 (served first)</td><td>1601</td><td>Muhammad Sameer Tariq</td><td>1</td></tr>
+<tr><td>2</td><td>1604</td><td>Hira Bibi</td><td>1</td></tr>
+<tr><td>3</td><td>1607</td><td>Hamza Ali</td><td>1</td></tr>
+<tr><td>4</td><td>1603</td><td>Bilal Ahmad</td><td>2</td></tr>
+<tr><td>5</td><td>1606</td><td>Zainab Gul</td><td>2</td></tr>
+<tr><td>6</td><td>1609</td><td>Fahad Raza</td><td>2</td></tr>
+<tr><td>7</td><td>1602</td><td>Ayesha Khan</td><td>3</td></tr>
+<tr><td>8</td><td>1605</td><td>Usman Shah</td><td>3</td></tr>
+<tr><td>9</td><td>1608</td><td>Sana Iqbal</td><td>3</td></tr>
+</table>
+
+<div class="out-title">Console output: insertion of the first four records, showing equal-priority handling (1604 placed after 1601)</div><pre class="console">Inserting record 1604 (Priority 1)
+---------------------------------------------------------
+Priority Queue after inserting 1604:
+ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+---------------------------------------------------------------------------------------------
+HEAD -&gt; ... -&gt; TAIL (served from HEAD)
+
+---------------------------------------------------------</pre>
+<div class="out-title">Console output: priority queue after inserting the last record (1609)</div><pre class="console">Inserting record 1609 (Priority 2)
+---------------------------------------------------------
+Priority Queue after inserting 1609:
+ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+1607  Hamza Ali                   Cricket Stadium -&gt; Bus Stand              Bike         P1
+1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+1606  Zainab Gul                  Railway Station -&gt; Circuit House          Car          P2
+1609  Fahad Raza                  Bus Stand -&gt; DHQ Teaching Hospital        Rickshaw     P2
+1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+1605  Usman Shah                  DHQ Teaching Hospital -&gt; Cricket Stadium  Rickshaw     P3
+1608  Sana Iqbal                  Kachehry Bazaar -&gt; Gomal University       Car          P3
+---------------------------------------------------------------------------------------------
+HEAD -&gt; ... -&gt; TAIL (served from HEAD)</pre>
+<div class="out-title">Console output: removing and serving all records (serving order)</div><pre class="console">================ SERVING ORDER (REMOVING ALL RECORDS) ================
+Serve #1 -&gt; ID 1601 | Muhammad Sameer Tariq | Priority 1
+Serve #2 -&gt; ID 1604 | Hira Bibi | Priority 1
+Serve #3 -&gt; ID 1607 | Hamza Ali | Priority 1
+Serve #4 -&gt; ID 1603 | Bilal Ahmad | Priority 2
+Serve #5 -&gt; ID 1606 | Zainab Gul | Priority 2
+Serve #6 -&gt; ID 1609 | Fahad Raza | Priority 2
+Serve #7 -&gt; ID 1602 | Ayesha Khan | Priority 3
+Serve #8 -&gt; ID 1605 | Usman Shah | Priority 3
+Serve #9 -&gt; ID 1608 | Sana Iqbal | Priority 3
+
+Serving Order: 1601 (P1), 1604 (P1), 1607 (P1), 1603 (P2), 1606 (P2), 1609 (P2), 1602 (P3), 1605 (P3), 1608 (P3)</pre>
+
+<p><b>Explanation.</b> All Priority 1 records (1601, 1604, 1607) are at the head, followed by Priority 2
+records (1603, 1606, 1609) and then Priority 3 records (1602, 1605, 1608). Inside each priority group the
+records appear in arrival order, which proves the insertion rule is stable. The serving order is therefore
+1601 &rarr; 1604 &rarr; 1607 &rarr; 1603 &rarr; 1606 &rarr; 1609 &rarr; 1602 &rarr; 1605 &rarr; 1608.</p>
+
+
+<div class="shot">
+  <div class="shot-head">Screenshot 3.3 &mdash; Part 2 – Priority queue insertion (display after insertion)</div>
+  <div class="shot-box">
+    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
+    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
+    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
+  </div>
+  
+  <table class="shot-meta">
+    <tr><th>Operation</th><td>Insert the generated records one by one into the sorted priority queue and show the queue after each insertion.</td></tr>
+    <tr><th>Input</th><td>Records 1601-1609 inserted individually with priorities 1, 3, 2, 1, 3, 2, 1, 3, 2 respectively.</td></tr>
+    <tr><th>Output</th><td>After every insertion the queue is displayed in ascending priority order; after 1604 (Priority 1) it appears after 1601; after all records the order is P1: 1601, 1604, 1607; P2: 1603, 1606, 1609; P3: 1602, 1605, 1608.</td></tr>
+    <tr><th>Explanation</th><td>The insert() routine walks past all nodes whose priority is less than or equal to the new priority, so the new node is linked in the first position where the next node has a larger priority number. Equal-priority records keep their arrival order, which is why 1604 stays behind 1601 and 1609 goes after 1606.</td></tr>
+  </table>
+</div>
+
+
+<div class="shot">
+  <div class="shot-head">Screenshot 3.4 &mdash; Part 2 – Serving all records and serving order</div>
+  <div class="shot-box">
+    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
+    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
+    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
+  </div>
+  
+  <table class="shot-meta">
+    <tr><th>Operation</th><td>Remove and serve every record from the head of the priority queue and show the final serving order.</td></tr>
+    <tr><th>Input</th><td>Repeated serve() calls on the priority queue built from records 1601-1609.</td></tr>
+    <tr><th>Output</th><td>Serve order: 1601 (P1), 1604 (P1), 1607 (P1), 1603 (P2), 1606 (P2), 1609 (P2), 1602 (P3), 1605 (P3), 1608 (P3); total 9 records served; queue becomes empty.</td></tr>
+    <tr><th>Explanation</th><td>Serving always removes the head node in O(1), and because the list was kept sorted by priority with stable ordering among equals, highest-priority bookings are dispatched first and earlier bookings of the same priority are not overtaken. After nine removals the head pointer is NULL and the priority queue is empty.</td></tr>
+  </table>
+</div>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ PART 3 ============================ -->
+<div class="page-break"></div>
+<h3>Part 3 &ndash; Deque Using a Doubly Linked List</h3>
+<p><b>Description.</b> The deque (double-ended queue) is implemented using a doubly linked list in which
+every node has <code>prev</code> and <code>next</code> pointers, with <code>head</code> pointing to the front
+and <code>tail</code> pointing to the rear. <code>insertFront()</code> and <code>insertRear()</code> add a node
+at either end, while <code>deleteFront()</code> and <code>deleteRear()</code> remove a node from either end, all
+in O(1) time by updating the corresponding pointers.</p>
+
+<p><b>Input and operations.</b> (1) All 9 original records 1601&ndash;1609 were inserted at the rear in arrival
+order. (2) The VIP record 1699 (Priority 1) was inserted at the front. (3) The most recently arrived original
+record was removed from the rear &rarr; 1609. (4) Front deletion was demonstrated &rarr; VIP 1699 removed.
+(5) Insertion at the front and rear deletion were repeated with an urgent record 1610, and finally both ends
+were deleted alternately until the deque became empty.</p>
+
+<table>
+<tr><th>Operation</th><th>Result / Record removed</th><th>Deque size after operation</th></tr>
+<tr><td>insertRear() &times; 9 (1601 &hellip; 1609)</td><td>Deque: 1601, 1602, &hellip;, 1609 (front = 1601, rear = 1609)</td><td>9</td></tr>
+<tr><td>insertFront(VIP 1699)</td><td>Front becomes 1699; rear remains 1609</td><td>10</td></tr>
+<tr><td>deleteRear()</td><td>1609 (Fahad Raza) &mdash; most recently arrived original record</td><td>9</td></tr>
+<tr><td>deleteFront()</td><td>1699 (VIP Passenger) &mdash; front record</td><td>8</td></tr>
+<tr><td>insertFront(1610)</td><td>Urgent record 1610 becomes the new front</td><td>9</td></tr>
+<tr><td>deleteRear()</td><td>1608 (Sana Iqbal)</td><td>8</td></tr>
+<tr><td>Alternating deleteFront() / deleteRear()</td><td>1610, 1607, 1601, 1606, 1602, 1605, 1603, 1604</td><td>0 (empty)</td></tr>
+</table>
+
+<div class="out-title">Console output: all original records inserted at the rear</div><pre class="console">Deque after inserting all original records at rear:
+ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+1605  Usman Shah                  DHQ Teaching Hospital -&gt; Cricket Stadium  Rickshaw     P3
+1606  Zainab Gul                  Railway Station -&gt; Circuit House          Car          P2
+1607  Hamza Ali                   Cricket Stadium -&gt; Bus Stand              Bike         P1
+1608  Sana Iqbal                  Kachehry Bazaar -&gt; Gomal University       Car          P3
+1609  Fahad Raza                  Bus Stand -&gt; DHQ Teaching Hospital        Rickshaw     P2
+---------------------------------------------------------------------------------------------
+FRONT -&gt; ... -&gt; REAR | Size = 9
+Front = 1601 (Muhammad Sameer Tariq) | Rear = 1609 (Fahad Raza)</pre>
+<div class="out-title">Console output: VIP record 1699 inserted at the front</div><pre class="console">[2] insertFront(VIP 1699, Priority 1):
+Deque after insertFront(1699):
+ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+1699  VIP Passenger (Protocol)    Circuit House -&gt; Gomal University         VIP Protocol P1
+1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+1605  Usman Shah                  DHQ Teaching Hospital -&gt; Cricket Stadium  Rickshaw     P3
+1606  Zainab Gul                  Railway Station -&gt; Circuit House          Car          P2
+1607  Hamza Ali                   Cricket Stadium -&gt; Bus Stand              Bike         P1
+1608  Sana Iqbal                  Kachehry Bazaar -&gt; Gomal University       Car          P3
+1609  Fahad Raza                  Bus Stand -&gt; DHQ Teaching Hospital        Rickshaw     P2
+---------------------------------------------------------------------------------------------
+FRONT -&gt; ... -&gt; REAR | Size = 10
+Front = 1699 (VIP Passenger (Protocol)) | Rear = 1609 (Fahad Raza)</pre>
+<div class="out-title">Console output: deleteRear() removes the most recently arrived original record 1609</div><pre class="console">[3] deleteRear() - removes the most recently arrived original record:
+  Removed from rear: 1609 (Fahad Raza)
+Deque after deleteRear():
+ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+1699  VIP Passenger (Protocol)    Circuit House -&gt; Gomal University         VIP Protocol P1
+1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+1605  Usman Shah                  DHQ Teaching Hospital -&gt; Cricket Stadium  Rickshaw     P3
+1606  Zainab Gul                  Railway Station -&gt; Circuit House          Car          P2
+1607  Hamza Ali                   Cricket Stadium -&gt; Bus Stand              Bike         P1
+1608  Sana Iqbal                  Kachehry Bazaar -&gt; Gomal University       Car          P3
+---------------------------------------------------------------------------------------------
+FRONT -&gt; ... -&gt; REAR | Size = 9
+Front = 1699 (VIP Passenger (Protocol)) | Rear = 1608 (Sana Iqbal)</pre>
+<div class="out-title">Console output: deleteFront() removes VIP record 1699 from the front</div><pre class="console">[4] deleteFront() - removes the record at the front end:
+  Removed from front: 1699 (VIP Passenger (Protocol))
+Deque after deleteFront():
+ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+1605  Usman Shah                  DHQ Teaching Hospital -&gt; Cricket Stadium  Rickshaw     P3
+1606  Zainab Gul                  Railway Station -&gt; Circuit House          Car          P2
+1607  Hamza Ali                   Cricket Stadium -&gt; Bus Stand              Bike         P1
+1608  Sana Iqbal                  Kachehry Bazaar -&gt; Gomal University       Car          P3
+---------------------------------------------------------------------------------------------
+FRONT -&gt; ... -&gt; REAR | Size = 8
+Front = 1601 (Muhammad Sameer Tariq) | Rear = 1608 (Sana Iqbal)</pre>
+<div class="out-title">Console output: deleting from both ends until the deque is empty</div><pre class="console">[7] deleteFront() and deleteRear() until the deque becomes empty:
+  deleteFront() removed 1610
+  deleteRear()  removed 1607
+  deleteFront() removed 1601
+  deleteRear()  removed 1606
+  deleteFront() removed 1602
+  deleteRear()  removed 1605
+  deleteFront() removed 1603
+  deleteRear()  removed 1604
+Deque is now EMPTY.</pre>
+
+<p><b>Explanation.</b> Inserting at the rear keeps the original arrival order 1601&hellip;1609, while inserting
+the VIP record at the front makes 1699 the first element without disturbing the rest of the deque. Removing
+from the rear therefore returns 1609, the last original record to arrive, and removing from the front returns
+the VIP record. Both deletions update head/tail pointers correctly and the deque becomes empty when the last
+node is removed.</p>
+
+
+<div class="shot">
+  <div class="shot-head">Screenshot 3.5 &mdash; Part 3 – Deque insertions and deletions from both ends</div>
+  <div class="shot-box">
+    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
+    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
+    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
+  </div>
+  
+  <table class="shot-meta">
+    <tr><th>Operation</th><td>Insert all original records at the rear, insert the VIP record 1699 at the front, deleteRear() the most recent original record, and demonstrate deleteFront() and further insertion/deletion at both ends.</td></tr>
+    <tr><th>Input</th><td>Original records 1601-1609 via insertRear(); VIP record 1699 via insertFront(); deleteRear() once (removes 1609); deleteFront() once (removes 1699); urgent record 1610 inserted at front; both ends deleted until empty.</td></tr>
+    <tr><th>Output</th><td>After insertRear x9 the deque is 1601...1609 (size 9). After insertFront(1699) the front is 1699 and rear 1609 (size 10). deleteRear() removes 1609 (size 9); deleteFront() removes 1699 (size 8); the deque finally empties after alternating deletions.</td></tr>
+    <tr><th>Explanation</th><td>A doubly linked list stores both prev and next links, so adding or removing at either end only rewires a constant number of pointers. The VIP record at the front is served from the front, while the most recent original booking is cancelled from the rear, which shows that the deque supports genuine double-ended access, unlike a simple queue.</td></tr>
+  </table>
+</div>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ PART 4 ============================ -->
+<div class="page-break"></div>
+<h3>Part 4 &ndash; Searching in Unsorted and Sorted Arrays</h3>
+<p><b>Description.</b> The 9 original records (1601-1609) are copied into a fixed-size array. <b>Linear search</b> scans
+the unsorted array from index 0 and counts every comparison. The same array is then sorted in ascending order
+of Record ID using a hand-written <b>bubble sort</b>, and <b>binary search</b> is performed on the sorted array
+by repeatedly comparing the middle element and printing low, mid and high at every iteration.</p>
+
+<div class="formula">Existing SearchID = 16 + ((16 mod 9) + 1) = 1608 &nbsp;&nbsp;|&nbsp;&nbsp; MissingID = 1600</div>
+
+<h4>Linear search results (unsorted array)</h4>
+<table>
+<tr><th>Search target</th><th>Result</th><th>Index</th><th>Comparisons</th></tr>
+<tr><td>1608 (existing)</td><td>FOUND &mdash; Sana Iqbal, Kachehry Bazaar &rarr; Gomal University, Priority 3</td><td>7</td><td>8</td></tr>
+<tr><td>1600 (missing)</td><td>NOT FOUND &mdash; entire array scanned</td><td>&mdash;</td><td>9</td></tr>
+</table>
+
+<h4>Binary search results (sorted array)</h4>
+<table>
+<tr><th>Search target</th><th>Iterations: low / mid / high</th><th>Result</th><th>Comparisons</th></tr>
+<tr><td>1608 (existing)</td><td>Iter 1: 0 / 4 / 8 (1605) &rarr; right; Iter 2: 5 / 6 / 8 (1607) &rarr; right; Iter 3: 7 / 7 / 8 (1608) &rarr; match</td><td>FOUND at index 7</td><td>3</td></tr>
+<tr><td>1600 (missing)</td><td>Iter 1: 0 / 4 / 8 (1605) &rarr; left; Iter 2: 0 / 1 / 3 (1602) &rarr; left; Iter 3: 0 / 0 / 0 (1601) &rarr; left; low (0) &gt; high (-1)</td><td>NOT FOUND</td><td>3</td></tr>
+</table>
+
+<h4>Comparison summary</h4>
+<table>
+<tr><th>Algorithm</th><th>Existing 1608</th><th>Missing 1600</th></tr>
+<tr><td>Linear Search (unsorted)</td><td>8 comparisons (FOUND)</td><td>9 comparisons (NOT FOUND)</td></tr>
+<tr><td>Binary Search (sorted)</td><td>3 comparisons (FOUND)</td><td>3 comparisons (NOT FOUND)</td></tr>
+</table>
+<p>Binary search is much faster here (3 comparisons instead of 8&ndash;9) because each comparison discards
+half of the remaining array. Linear search works on unsorted data, while binary search requires the array to
+be sorted by Record ID first.</p>
+
+<div class="out-title">Console output: Part 4 - linear search, sorting, binary search iterations and comparison summary</div><pre class="console">Personalized Search Targets:
+  Existing SearchID = 1608  (16 + ((16 mod 9) + 1))
+  MissingID         = 1600  (16 + 00)
+
+----------------- A. LINEAR SEARCH (UNSORTED) -----------------
+Original unsorted array of records:
+Idx  ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+0    1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1    1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+2    1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+3    1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+4    1605  Usman Shah                  DHQ Teaching Hospital -&gt; Cricket Stadium  Rickshaw     P3
+5    1606  Zainab Gul                  Railway Station -&gt; Circuit House          Car          P2
+6    1607  Hamza Ali                   Cricket Stadium -&gt; Bus Stand              Bike         P1
+7    1608  Sana Iqbal                  Kachehry Bazaar -&gt; Gomal University       Car          P3
+8    1609  Fahad Raza                  Bus Stand -&gt; DHQ Teaching Hospital        Rickshaw     P2
+---------------------------------------------------------------------------------------------
+Linear Search for EXISTING SearchID &quot;1608&quot;:
+  FOUND at index 7 after 8 comparisons.
+  Record details:
+ID       : 1608
+Name     : Sana Iqbal
+Route    : Kachehry Bazaar -&gt; Gomal University
+Ride Type: Car
+Priority : 3 (Normal)
+Linear Search for MISSING ID &quot;1600&quot;:
+  NOT FOUND after 9 comparisons (entire array scanned).
+
+----------------- B. BINARY SEARCH (SORTED) -----------------
+Sorting the same array in ascending order of Record ID (bubble sort):
+Sorted array by Record ID (ascending):
+Idx  ID    Passenger                   Route (Pickup -&gt; Drop-off)                Ride Type    Priority
+---------------------------------------------------------------------------------------------
+0    1601  Muhammad Sameer Tariq       Bus Stand -&gt; Gomal University             Car          P1
+1    1602  Ayesha Khan                 Kachehry Bazaar -&gt; DHQ Teaching Hospital  Rickshaw     P3
+2    1603  Bilal Ahmad                 Circuit House -&gt; Railway Station          Car          P2
+3    1604  Hira Bibi                   Gomal University -&gt; Kachehry Bazaar       Bike         P1
+4    1605  Usman Shah                  DHQ Teaching Hospital -&gt; Cricket Stadium  Rickshaw     P3
+5    1606  Zainab Gul                  Railway Station -&gt; Circuit House          Car          P2
+6    1607  Hamza Ali                   Cricket Stadium -&gt; Bus Stand              Bike         P1
+7    1608  Sana Iqbal                  Kachehry Bazaar -&gt; Gomal University       Car          P3
+8    1609  Fahad Raza                  Bus Stand -&gt; DHQ Teaching Hospital        Rickshaw     P2
+---------------------------------------------------------------------------------------------
+Binary Search for EXISTING SearchID &quot;1608&quot;:
+  Iteration 1: low = 0, mid = 4, high = 8 -&gt; comparing key &quot;1608&quot; with ID &quot;1605&quot;
+    1605 &lt; 1608 -&gt; search in RIGHT half (low = mid + 1)
+  Iteration 2: low = 5, mid = 6, high = 8 -&gt; comparing key &quot;1608&quot; with ID &quot;1607&quot;
+    1607 &lt; 1608 -&gt; search in RIGHT half (low = mid + 1)
+  Iteration 3: low = 7, mid = 7, high = 8 -&gt; comparing key &quot;1608&quot; with ID &quot;1608&quot;
+    Key matched at index 7 (comparison 3)
+  FOUND at index 7 after 3 comparisons.
+  Record details:
+ID       : 1608
+Name     : Sana Iqbal
+Route    : Kachehry Bazaar -&gt; Gomal University
+Ride Type: Car
+Priority : 3 (Normal)
+Binary Search for MISSING ID &quot;1600&quot;:
+  Iteration 1: low = 0, mid = 4, high = 8 -&gt; comparing key &quot;1600&quot; with ID &quot;1605&quot;
+    1605 &gt; 1600 -&gt; search in LEFT half (high = mid - 1)
+  Iteration 2: low = 0, mid = 1, high = 3 -&gt; comparing key &quot;1600&quot; with ID &quot;1602&quot;
+    1602 &gt; 1600 -&gt; search in LEFT half (high = mid - 1)
+  Iteration 3: low = 0, mid = 0, high = 0 -&gt; comparing key &quot;1600&quot; with ID &quot;1601&quot;
+    1601 &gt; 1600 -&gt; search in LEFT half (high = mid - 1)
+  Loop ended because low (0) &gt; high (-1) - key not present.
+  NOT FOUND after 3 comparisons.
+
+----------------- COMPARISON SUMMARY -----------------
+Linear Search (existing 1608) : 8 comparisons (FOUND)
+Linear Search (missing  1600) : 9 comparisons (NOT FOUND)
+Binary Search (existing 1608) : 3 comparisons (FOUND)
+Binary Search (missing  1600) : 3 comparisons (NOT FOUND)</pre>
+
+
+<div class="shot">
+  <div class="shot-head">Screenshot 3.6 &mdash; Part 4 – Linear search on the unsorted array</div>
+  <div class="shot-box">
+    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
+    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
+    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
+  </div>
+  
+  <table class="shot-meta">
+    <tr><th>Operation</th><td>Show the original unsorted array and the linear searches for personalized Existing SearchID 1608 and MissingID 1600 with comparison counts.</td></tr>
+    <tr><th>Input</th><td>Unsorted records 1601-1609 in their original order; search keys 1608 (existing) and 1600 (missing).</td></tr>
+    <tr><th>Output</th><td>1608 FOUND at index 7 after 8 comparisons (record details of Sana Iqbal shown). 1600 NOT FOUND after 9 comparisons (entire array scanned).</td></tr>
+    <tr><th>Explanation</th><td>Linear search checks records one by one from index 0, so finding 1608 at index 7 requires 8 comparisons. A key that is not present (1600) must be compared with all 9 records before the search can confirm it is missing, giving O(n) worst-case time.</td></tr>
+  </table>
+</div>
+
+
+<div class="shot">
+  <div class="shot-head">Screenshot 3.7 &mdash; Part 4 – Binary search on the sorted array</div>
+  <div class="shot-box">
+    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
+    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
+    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
+  </div>
+  
+  <table class="shot-meta">
+    <tr><th>Operation</th><td>Show the sorted array and the binary search iterations for 1608 and 1600, including low, mid, high and comparison counts.</td></tr>
+    <tr><th>Input</th><td>Same records sorted by Record ID ascending (1601-1609) using bubble sort; search keys 1608 and 1600.</td></tr>
+    <tr><th>Output</th><td>For 1608: low/mid/high = 0/4/8, 5/6/8, 7/7/8 and FOUND in 3 comparisons. For 1600: 0/4/8, 0/1/3, 0/0/0 and NOT FOUND in 3 comparisons.</td></tr>
+    <tr><th>Explanation</th><td>Each binary search iteration compares the middle element and halves the search range, so 9 records need at most 3 comparisons. The printed low, mid and high values show the range shrinking until the key is matched or the range becomes empty (low &gt; high). Bubble sort was implemented manually, not with a library function.</td></tr>
+  </table>
+</div>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ PART 5 DIAGRAM ============================ -->
+<div class="page-break"></div>
+<h3>Part 5(A) &ndash; Hand-Drawn Data Structure Diagram</h3>
+<p><b>Task:</b> Draw the state of the priority queue after inserting the first four records
+(<b>1601, 1602, 1603, 1604</b>). This page must be completed <b>by hand using a pen</b> on the printed
+report. Computer-generated, printed or copied diagrams are not accepted.</p>
+
+<div class="hand-box">
+  <div class="big">DRAW THE PRIORITY QUEUE HERE BY HAND (PEN)</div>
+  <div style="margin-top:6mm; max-width:150mm;">After inserting the first four records 1601, 1602, 1603 and 1604,
+  draw one box per node with two compartments: <b>[ Record ID | Priority ]</b>, and arrows for the
+  <b>next</b> pointers. Show the <b>HEAD</b> pointer, the last node pointing to <b>NULL</b>, and label each
+  node's priority.</div>
+  <ul>
+    <li><b>HEAD</b> &rarr; <b>[1601 | P1]</b> (Muhammad Sameer Tariq) &rarr; <b>[1604 | P1]</b> (Hira Bibi) &rarr; <b>[1603 | P2]</b> (Bilal Ahmad) &rarr; <b>[1602 | P3]</b> (Ayesha Khan) &rarr; <b>NULL</b></li>
+    <li>Check that 1604 (Priority 1) is drawn <b>after</b> 1601 (Priority 1), because equal-priority records keep arrival order.</li>
+    <li>Check that 1603 (Priority 2) comes before 1602 (Priority 3).</li>
+    <li>Label the diagram: "Priority Queue after inserting the first four records (sorted singly linked list)".</li>
+    <li>Do not print this text box in the final report &mdash; draw in its place with a pen and sign the page.</li>
+  </ul>
+</div>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ REFLECTION ============================ -->
+<div class="page-break"></div>
+<h3>Part 5(B) &ndash; Reflection</h3>
+<div class="note" style="line-height:1.7;">
+Queues are used wherever work must be handled in arrival order, such as ride-hailing booking requests,
+printer job spooling, bank token lines, call center waiting lists and message queues in operating systems,
+while linked lists allow such structures to grow and shrink dynamically without shifting elements.
+Priority queues are used in hospital emergency rooms, ride dispatch (VIP/urgent bookings), CPU scheduling
+and network packet routing where the most important item must be served first. Deques are used in undo/redo
+history, browser back/forward navigation, palindrome checking and sliding-window algorithms because both
+ends can be accessed efficiently.
+A sorted linked list may need more time for insertion than a binary heap because the list must be traversed
+node by node to find the correct sorted position before linking the new node; in the worst case this scans
+all n nodes. A binary heap, on the other hand, simply inserts the element at the end of an array and bubbles
+it up along the tree height, and its nodes are stored contiguously in memory which is also cache-friendly.
+The time complexity of insertion in a sorted linked list is O(n) in the worst case (O(1) if inserting at the
+head), whereas insertion in a binary heap is O(log n).
+</div>
+
+<div class="sig">Signature of Student: ____________________</div>
+
+<!-- ============================ GITHUB / CHECKLIST ============================ -->
+<div class="page-break"></div>
+<h2>4. GitHub Repository Link and Submission Checklist</h2>
+<h3>GitHub Repository</h3>
+<p><b>Repository URL:</b>
+<span style="font-family:monospace;">https://github.com/Muhammad-Sameer-Tariq/DSA-Assignment-3-F24-0916</span></p>
+<div class="note">This repository is public and contains the complete source code (Source_Code/Assignment3.cpp),
+README.md, screenshots folders and the final report PDF. Instructor access is open (public repository).</div>
+
+<h3>Repository structure</h3>
+<pre class="console">DSA-Assignment-3-F24-0916/
+|
+|-- README.md
+|-- Source_Code/
+|   |-- Assignment3.cpp
+|-- Screenshots/
+|   |-- Part1_Queue_LinkedList/
+|   |-- Part2_PriorityQueue_SortedList/
+|   |-- Part3_Deque/
+|   |-- Part4_Searching/
+|   |-- Part5_Reflection/
+|-- Report/
+    |-- Assignment3_Report.pdf</pre>
+
+<h3>Final submission checklist</h3>
+<table>
+<tr><th>Requirement</th><th>Status</th></tr>
+<tr><td>Assignment clearly identified as ASSIGNMENT 3</td><td>&#10003; Banner, cover page and report</td></tr>
+<tr><td>C++ used for all programming tasks</td><td>&#10003; Assignment3.cpp compiles with g++</td></tr>
+<tr><td>Correct personalized parameters calculated from roll number</td><td>&#10003; RR=16, T=1, U=6, N=9</td></tr>
+<tr><td>Full name and roll number displayed in the program banner</td><td>&#10003; Muhammad Sameer Tariq / F24-0916</td></tr>
+<tr><td>System date and time generated automatically</td><td>&#10003; ctime / localtime / strftime</td></tr>
+<tr><td>All required data structures implemented independently (no STL containers)</td><td>&#10003; Queue, priority queue, deque, search, sort</td></tr>
+<tr><td>All required operations executed successfully</td><td>&#10003; Parts 1&ndash;4 output verified</td></tr>
+<tr><td>Original, full-screen practical screenshots included (editor + terminal + taskbar + clock)</td><td>&#9744; Insert your own screenshots in Section 3</td></tr>
+<tr><td>Hand-drawn priority queue diagram included (pen)</td><td>&#9744; Draw on the Part 5(A) page</td></tr>
+<tr><td>Reflection completed</td><td>&#10003; Part 5(B)</td></tr>
+<tr><td>Complete source code uploaded to GitHub</td><td>&#9744; Push Source_Code/Assignment3.cpp</td></tr>
+<tr><td>README and screenshots uploaded to GitHub</td><td>&#9744; Push README.md and Screenshots/</td></tr>
+<tr><td>Final report PDF uploaded to GitHub</td><td>&#9744; Push Report/Assignment3_Report.pdf</td></tr>
+<tr><td>Working GitHub repository link included in printed report</td><td>&#9744; Add your repository URL above</td></tr>
+<tr><td>Printed report signed on every page and properly arranged</td><td>&#9744; Sign and staple/bind</td></tr>
+</table>
+
+<div class="sig">Signature of Student: ____________________<br>Date: 18 December 2026</div>
+
+</body></html>
