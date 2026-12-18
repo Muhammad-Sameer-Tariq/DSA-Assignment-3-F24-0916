@@ -37,6 +37,9 @@ pre.console { font-family: "DejaVu Sans Mono", monospace; font-size: 7.2pt; line
 .shot-head { font-weight: bold; color: #8a3f02; margin-bottom: 6px; font-size: 10.5pt; }
 .shot-box { border: 1px solid #d6a25e; background: #fffdf7; min-height: 200px; display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center; color: #7c4a03; font-weight: bold; padding: 12px; }
+.shot-img { margin: 4px 0 2px 0; text-align: center; }
+.shot-img img { width: 170mm; max-width: 100%; display: block; margin: 0 auto; border: 1px solid #8a9bb0; }
+.shot-cap { font-size: 8.2pt; color: #555; margin-top: 2px; font-style: italic; }
 .shot-box span { font-weight: normal; font-size: 8.6pt; margin-top: 8px; display: block; max-width: 120mm; }
 .shot-meta { margin: 7px 0 0 0; font-size: 8.7pt; }
 .shot-meta th { width: 24mm; background: #fbe9d0; border-color: #d6a25e; }
@@ -264,7 +267,7 @@ Front -&gt; Rear | Size = 9</pre>
 
 <div class="shot">
 <div class="shot-head">Screenshot 3.1 &mdash; Part 1: Queue insertion and complete queue display</div>
-<div class="shot-box">PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br><span>Entire screen &bull; C++ source + filename visible in editor &bull; terminal showing this run &bull; banner with name, roll number, ASSIGNMENT 3, date/time &bull; taskbar and clock visible</span></div>
+<div class="shot-img"><img src="../Screenshots/Part1_Queue_LinkedList/01_enqueue_display.png" alt="Screenshot 3.1"><div class="shot-cap">Full-screen screenshot: VS Code editor showing the C++ source file and terminal showing the program output for this run.</div></div>
 <table class="shot-meta">
 <tr><th>Operation</th><td>Run Assignment3.cpp, choose option 1 (Queue using Singly Linked List) or option 6, and show the queue after enqueuing all N = 9 records.</td></tr>
 <tr><th>Input</th><td>All 9 generated records 1601-1609 enqueued in original arrival order (1601 first, 1609 last).</td></tr>
@@ -276,11 +279,7 @@ Front -&gt; Rear | Size = 9</pre>
 
 <div class="shot">
   <div class="shot-head">Screenshot 3.2 &mdash; Part 1 – Dequeue operations and empty-queue (underflow) demonstration</div>
-  <div class="shot-box">
-    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
-    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
-    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
-  </div>
+  <div class="shot-img"><img src="../Screenshots/Part1_Queue_LinkedList/02_dequeue_underflow.png" alt="Screenshot 3.2"><div class="shot-cap">Full-screen screenshot: VS Code editor showing the C++ source file and terminal showing the program output for this run.</div></div>
   
   <table class="shot-meta">
     <tr><th>Operation</th><td>Show the three dequeue operations, the front/rear/size after each dequeue, and the dequeue attempt on an empty queue.</td></tr>
@@ -381,11 +380,7 @@ records appear in arrival order, which proves the insertion rule is stable. The 
 
 <div class="shot">
   <div class="shot-head">Screenshot 3.3 &mdash; Part 2 – Priority queue insertion (display after insertion)</div>
-  <div class="shot-box">
-    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
-    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
-    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
-  </div>
+  <div class="shot-img"><img src="../Screenshots/Part2_PriorityQueue_SortedList/01_insert_display.png" alt="Screenshot 3.3"><div class="shot-cap">Full-screen screenshot: VS Code editor showing the C++ source file and terminal showing the program output for this run.</div></div>
   
   <table class="shot-meta">
     <tr><th>Operation</th><td>Insert the generated records one by one into the sorted priority queue and show the queue after each insertion.</td></tr>
@@ -398,11 +393,7 @@ records appear in arrival order, which proves the insertion rule is stable. The 
 
 <div class="shot">
   <div class="shot-head">Screenshot 3.4 &mdash; Part 2 – Serving all records and serving order</div>
-  <div class="shot-box">
-    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
-    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
-    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
-  </div>
+  <div class="shot-img"><img src="../Screenshots/Part2_PriorityQueue_SortedList/02_serving_order.png" alt="Screenshot 3.4"><div class="shot-cap">Full-screen screenshot: VS Code editor showing the C++ source file and terminal showing the program output for this run.</div></div>
   
   <table class="shot-meta">
     <tr><th>Operation</th><td>Remove and serve every record from the head of the priority queue and show the final serving order.</td></tr>
@@ -525,11 +516,7 @@ node is removed.</p>
 
 <div class="shot">
   <div class="shot-head">Screenshot 3.5 &mdash; Part 3 – Deque insertions and deletions from both ends</div>
-  <div class="shot-box">
-    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
-    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
-    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
-  </div>
+  <div class="shot-img"><img src="../Screenshots/Part3_Deque/01_deque_operations.png" alt="Screenshot 3.5"><div class="shot-cap">Full-screen screenshot: VS Code editor showing the C++ source file and terminal showing the program output for this run.</div></div>
   
   <table class="shot-meta">
     <tr><th>Operation</th><td>Insert all original records at the rear, insert the VIP record 1699 at the front, deleteRear() the most recent original record, and demonstrate deleteFront() and further insertion/deletion at both ends.</td></tr>
@@ -652,11 +639,7 @@ Binary Search (missing  1600) : 3 comparisons (NOT FOUND)</pre>
 
 <div class="shot">
   <div class="shot-head">Screenshot 3.6 &mdash; Part 4 – Linear search on the unsorted array</div>
-  <div class="shot-box">
-    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
-    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
-    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
-  </div>
+  <div class="shot-img"><img src="../Screenshots/Part4_Searching/01_linear_search.png" alt="Screenshot 3.6"><div class="shot-cap">Full-screen screenshot: VS Code editor showing the C++ source file and terminal showing the program output for this run.</div></div>
   
   <table class="shot-meta">
     <tr><th>Operation</th><td>Show the original unsorted array and the linear searches for personalized Existing SearchID 1608 and MissingID 1600 with comparison counts.</td></tr>
@@ -669,11 +652,7 @@ Binary Search (missing  1600) : 3 comparisons (NOT FOUND)</pre>
 
 <div class="shot">
   <div class="shot-head">Screenshot 3.7 &mdash; Part 4 – Binary search on the sorted array</div>
-  <div class="shot-box">
-    PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE<br>
-    <span>Entire screen &bull; C++ source file + filename visible in the editor &bull; terminal showing this run
-    &bull; program banner (name, roll number, ASSIGNMENT, system date/time) &bull; taskbar &amp; system clock visible</span>
-  </div>
+  <div class="shot-img"><img src="../Screenshots/Part4_Searching/02_binary_search.png" alt="Screenshot 3.7"><div class="shot-cap">Full-screen screenshot: VS Code editor showing the C++ source file and terminal showing the program output for this run.</div></div>
   
   <table class="shot-meta">
     <tr><th>Operation</th><td>Show the sorted array and the binary search iterations for 1608 and 1600, including low, mid, high and comparison counts.</td></tr>
@@ -764,7 +743,7 @@ README.md, screenshots folders and the final report PDF. Instructor access is op
 <tr><td>System date and time generated automatically</td><td>&#10003; ctime / localtime / strftime</td></tr>
 <tr><td>All required data structures implemented independently (no STL containers)</td><td>&#10003; Queue, priority queue, deque, search, sort</td></tr>
 <tr><td>All required operations executed successfully</td><td>&#10003; Parts 1&ndash;4 output verified</td></tr>
-<tr><td>Original, full-screen practical screenshots included (editor + terminal + taskbar + clock)</td><td>&#9744; Insert your own screenshots in Section 3</td></tr>
+<tr><td>Original, full-screen practical screenshots included (editor + terminal + taskbar + clock)</td><td>&#10003; 7 screenshots captured and embedded; files in <code>Screenshots/</code></td></tr>
 <tr><td>Hand-drawn priority queue diagram included (pen)</td><td>&#9744; Draw on the Part 5(A) page</td></tr>
 <tr><td>Reflection completed</td><td>&#10003; Part 5(B)</td></tr>
 <tr><td>Complete source code uploaded to GitHub</td><td>&#9744; Push Source_Code/Assignment3.cpp</td></tr>

@@ -136,9 +136,10 @@ visible) and save them as:
 
 ## Report
 
-The complete report is `Report/Assignment3_Report.pdf`. Screenshot boxes marked
-"PASTE YOUR ORIGINAL FULL-SCREEN SCREENSHOT HERE" and the hand-drawn diagram page must be
-completed with your own real captures / hand drawing before printing and uploading.
+The complete report is `Report/Assignment3_Report.pdf`. Screenshots 3.1 to 3.7 have been captured as
+real full-screen captures, saved in `Screenshots/` (filenames in the table above) and embedded in the
+report. The hand-drawn priority-queue diagram page must still be completed by hand in pen before
+printing and uploading.
 
 ## Notes
 
